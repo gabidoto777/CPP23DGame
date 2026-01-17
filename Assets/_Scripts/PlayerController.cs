@@ -22,3 +22,4 @@ public class NewMonoBehaviourScript : MonoBehaviour
         rb.linearVelocity = new Vector3(move.x, rb.linearVelocity.y, move.z);
     }
 }
+
