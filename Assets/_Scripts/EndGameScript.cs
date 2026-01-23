@@ -1,12 +1,16 @@
 using UnityEngine;
-using UnityEngine.SceneManagement;
 
 public class EndGameOnTouch : MonoBehaviour
 {
+    private bool hasEnded = false;
+
     private void OnTriggerEnter(Collider other)
     {
+        if (hasEnded) return;
+
         if (other.CompareTag("Player"))
         {
+            hasEnded = true;
             EndGame();
         }
     }
@@ -15,12 +19,10 @@ public class EndGameOnTouch : MonoBehaviour
     {
         Debug.Log("GAME OVER");
 
-        // Option 1: Stop play mode (Editor only)
 #if UNITY_EDITOR
         UnityEditor.EditorApplication.isPlaying = false;
 #else
-        Application.Quit(); // build only
+        Application.Quit();
 #endif
     }
 }
-

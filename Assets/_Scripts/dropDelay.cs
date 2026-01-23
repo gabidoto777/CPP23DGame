@@ -17,4 +17,3 @@ public class DropAfterDelay : MonoBehaviour
         rb.isKinematic = false;
     }
 }
-
